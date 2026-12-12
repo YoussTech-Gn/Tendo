@@ -3,8 +3,7 @@ import { useAppDispatch, useAppSelector } from "@/hooks/storeHooks";
 import { cleanUpOnePk } from "@/store/pokemon/getPokemons";
 import actGetOnePokemon from "@/store/pokemon/set/getOnePokemon";
 import { Image } from "expo-image";
-import { Stack } from "expo-router";
-import { useLocalSearchParams } from "expo-router/build/hooks";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
 import { View } from "react-native";
 
