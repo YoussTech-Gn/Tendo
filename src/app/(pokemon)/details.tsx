@@ -10,19 +10,16 @@ import { View } from "react-native";
 
 const PokemonDetails = () => {
   const param = useLocalSearchParams<{ name: string; type: string }>();
-  const { onePokemon, error } = useAppSelector((state) => state.pokemon);
+  const { onePokemon } = useAppSelector((state) => state.pokemon);
   const dispatch = useAppDispatch();
   const color = colorsByType[param.type] ?? DEFAULT_TYPE_COLOR;
 
-  const load = () => dispatch(actGetOnePokemon(param.name));
-
-  console.log("params : ", param);
   useEffect(() => {
-    load();
+    dispatch(actGetOnePokemon(param.name));
     return () => {
-      cleanUpOnePk;
+      dispatch(cleanUpOnePk());
     };
-  }, []);
+  }, [dispatch, param.name]);
   return (
     <View className="p-3 flex-1">
       <Stack.Screen options={{ title: param.name }} />

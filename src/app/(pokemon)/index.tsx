@@ -14,7 +14,7 @@ const Pokemon = () => {
   const load = () => dispatch(actGetAllPok());
 
   useEffect(() => {
-    const promise = load();
+    const promise = dispatch(actGetAllPok());
     return () => {
       promise.abort("the user shift");
       dispatch(cleanUpOnePk()); // ✅ إصلاح إرسال الـ action وتنفيذ الدالة
