@@ -14,7 +14,6 @@ export default function RootLayout() {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <BottomSheetModalProvider>
           <Stack
-            UNSTABLE_routeNamesChangeBehavior="lastUnhandled"
             screenOptions={{ statusBarStyle: "dark" }}
           >
             <Stack.Screen name="index" options={{ title: "Home" }} />
